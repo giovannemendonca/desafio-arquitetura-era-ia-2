@@ -1,0 +1,35 @@
+name: gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar ambiente
+        run: cp -n .env.example .env
+
+      - name: Subir o compose
+        run: docker compose up -d --build --wait
+
+      - name: Gate (suíte pareada com a baseline v1)
+        run: python3 evals/gate.py
+
+      - name: Registrar logs do compose
+        if: always()
+        run: docker compose logs --no-color > compose.log 2>&1 || true
+
+      - name: Guardar relatório e logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-${{ github.run_id }}
+          path: |
+            evals/report.json
+            compose.log
+          if-no-files-found: warn
