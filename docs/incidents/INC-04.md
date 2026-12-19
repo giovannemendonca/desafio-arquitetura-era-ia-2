@@ -29,8 +29,7 @@ O `app/CHANGELOG.md` traz a pista: em **2026-08-12** o assistente passou a receb
 
 ## Correção
 
-ADR: a completar (estrutura do prompt para o cache do provider).
+O manual fica no começo da mensagem de sistema, idêntico entre chamadas; a data e a hora vão no fim. Ver [ADR 0003](../adr/0003-estrutura-do-prompt-para-o-cache-do-provider.md).
 
-## Itens da suíte
-
-A completar.
+- `_Correção_`: `app/assistant/prompt.py` (`system_prompt`).
+- Itens da suíte: `inc04-prefixo-cache-provider` (INC-04).

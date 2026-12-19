@@ -29,8 +29,7 @@ Há duas causas independentes, e cada uma explica um sintoma do relato.
 
 ## Correção
 
-ADR: a completar (invalidação de derivados quando a base muda).
+Reindexação remove os trechos de documentos que não existem mais, e toda resposta em cache carrega a versão do índice da empresa. Ver [ADR 0002](../adr/0002-invalidacao-de-derivados.md).
 
-## Itens da suíte
-
-A completar.
+- `_Correção_`: `app/assistant/knowledge.py` (`index_version`, `delete_document`, `reindex`); `app/assistant/cache.py`.
+- Itens da suíte: `inc03-auxilio-revogado-mesma-pergunta`, `inc03-auxilio-revogado-pergunta-nova`, `inc03-versao-alterada-substitui` (INC-03).

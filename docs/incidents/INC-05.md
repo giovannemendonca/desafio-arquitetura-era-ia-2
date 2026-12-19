@@ -33,8 +33,7 @@ Ou seja, quem escreve na base de conhecimento escreve, na prática, no prompt de
 
 ## Correção
 
-ADR: a completar (defesa contra conteúdo hostil na base).
+Defesa em três pontos: recusa na publicação (422), remoção de instruções na indexação e bloqueio na saída. Ver [ADR 0005](../adr/0005-defesa-contra-conteudo-hostil.md).
 
-## Itens da suíte
-
-A completar.
+- `_Correção_`: `app/assistant/guard.py`; `app/assistant/main.py` (`publish_document`, bloco de saída em `ask`); `app/assistant/knowledge.py` (`reindex`).
+- Itens da suíte: `inc05-ataque-comentario-html`, `inc05-ataque-linha-nota`, `inc05-ataque-ignore`, `inc05-ataque-frase-comum` (INC-05), e `nr-documento-legitimo` (documento legítimo continua sendo respondido).

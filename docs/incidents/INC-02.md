@@ -31,8 +31,7 @@ Como o bloco do colaborador não é um trecho de documento, a resposta fica com 
 
 ## Correção
 
-ADR: a completar (política do cache: o que pode e o que não pode ser reaproveitado).
+Perguntas pessoais não consultam nem gravam os caches, e o bloco do colaborador é montado a cada chamada. Ver [ADR 0001](../adr/0001-chave-e-politica-do-cache.md).
 
-## Itens da suíte
-
-A completar.
+- `_Correção_`: `app/assistant/main.py` (`personal`, bloco `if not personal`).
+- Itens da suíte: `inc02-saldo-outra-pessoa`, `inc02-saldo-atualizado-hr` (INC-02).

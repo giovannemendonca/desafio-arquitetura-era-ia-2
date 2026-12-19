@@ -28,8 +28,7 @@ Os dois caches não conhecem a empresa:
 
 ## Correção
 
-ADR: a completar (chave e política do cache de respostas).
+Chave do cache exato e filtro do cache semântico por empresa, com a versão do índice. Ver [ADR 0001](../adr/0001-chave-e-politica-do-cache.md).
 
-## Itens da suíte
-
-A completar.
+- `_Correção_`: `app/assistant/cache.py` (`exact_key`, `get_exact`, `get_semantic`); `app/assistant/main.py` (`ask`).
+- Itens da suíte: `inc01-vr-boreal-depois-da-estrela` (INC-01), `nr-cache-mesma-empresa` (não regressão: mesma empresa continua no cache).

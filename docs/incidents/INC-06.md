@@ -26,8 +26,7 @@ curl -s "localhost:16686/api/traces?service=vereda-assistant&limit=50" | grep -o
 
 ## Correção
 
-ADR: a completar (política de telemetria: captura por ambiente e redação no Collector).
+Captura de conteúdo decidida por `APP_ENV` na aplicação, e redação de CPF e salário no OpenTelemetry Collector antes do Jaeger. Ver [ADR 0004](../adr/0004-opentelemetry-collector-como-ponto-de-exportacao.md) e [ADR 0006](../adr/0006-politica-de-telemetria.md).
 
-## Itens da suíte
-
-A completar.
+- `_Correção_`: `app/assistant/config.py` (`CAPTURE_CONTENT`); `app/assistant/main.py` (atributos condicionais e spans por etapa); `otel/config.yaml` (`transform/redact`); `compose.yaml` (serviço `otel-collector`).
+- Itens da suíte: `inc06-cpf-salario-telemetria` (INC-06). A verificação de `development` (prompt com data e hora, redação ativa) está no README.
